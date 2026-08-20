@@ -1,66 +1,103 @@
 # hello-world
-Repositório para prática de fluxo e desenvolvimento do aplicativo solicitado na matéria: 
+# EstufaControl
 
+Aplicativo Android para monitoramento e controle remoto de estufas agropecuárias.
 
-EstufaMonitor — Monitoramento Inteligente de Parâmetros de Estufas Agrícolas
-Status: Rascunho inicial do projeto (etapa de proposta/relatório técnico)
+> Este documento é o rascunho inicial do projeto (Módulo 1) e será atualizado incrementalmente ao longo da disciplina até a entrega final no Módulo 8.
 
-1. Descrição do Projeto
-O EstufaMonitor é um aplicativo mobile (com painel administrativo web complementar) voltado ao monitoramento em tempo real dos parâmetros ambientais de estufas agrícolas, como temperatura, umidade do ar, umidade do solo, luminosidade e concentração de CO₂.
-O sistema é alimentado por uma rede de sensores IoT instalados dentro da estufa, que enviam periodicamente as leituras para um servidor/backend, o qual processa, armazena o histórico dos dados e os disponibiliza ao produtor rural por meio do aplicativo. Além do monitoramento passivo, o app permite o acionamento remoto de atuadores (irrigação, ventilação, cortinas de sombreamento, iluminação suplementar), possibilitando tanto o controle manual quanto rotinas automatizadas baseadas em limites (thresholds) configuráveis.
+---
 
-2. Problema que o Aplicativo Pretende Resolver
-Pequenos e médios produtores que utilizam estufas frequentemente enfrentam os seguintes desafios:
-•	Falta de monitoramento contínuo: a verificação manual das condições da estufa (temperatura, umidade, etc.) é feita poucas vezes ao dia, o que pode não detectar variações bruscas ocorridas em outros horários (madrugada, por exemplo).
-•	Perdas na produção: oscilações não percebidas a tempo (calor excessivo, solo seco, baixa luminosidade) podem comprometer o desenvolvimento das culturas e causar prejuízos financeiros.
-•	Processos manuais e ineficientes: irrigação e ventilação ligadas/desligadas manualmente geram desperdício de água/energia e dependem da disponibilidade do produtor no local.
-•	Ausência de dados históricos: sem um histórico organizado, é difícil identificar padrões e tomar decisões técnicas para melhorar o manejo da estufa.
-•	Gestão de múltiplas estufas: produtores com mais de uma estufa/propriedade não têm uma visão centralizada de todos os ambientes.
-O EstufaMonitor busca resolver esses problemas oferecendo monitoramento remoto em tempo real, alertas automáticos, automação de atuadores e histórico de dados acessíveis de qualquer lugar, por meio do smartphone.
+## 1. Descrição do projeto
 
+O **EstufaControl** é um aplicativo móvel voltado ao monitoramento e controle remoto de estufas agropecuárias. A proposta é integrar sensores de campo (temperatura, umidade do ar, umidade do solo e luminosidade) e atuadores (irrigação, ventilação e iluminação artificial) a uma interface móvel intuitiva, permitindo que o produtor rural acompanhe em tempo real as condições ambientais internas da estufa e atue remotamente sobre os equipamentos instalados.
 
+A solução segue arquitetura cliente-servidor: dispositivos IoT instalados na estufa coletam os dados ambientais e os transmitem via Wi-Fi/MQTT a um servidor intermediário responsável pelo armazenamento e processamento das informações. O aplicativo Android consome esses dados por meio de requisições à API do servidor, exibindo-os em formato de painel (dashboard) e permitindo o envio de comandos de controle aos atuadores.
 
-3. Plataforma Escolhida
-•	Aplicativo do produtor (usuário final): Android, desenvolvido com Flutter, visando futura portabilidade para iOS com baixo retrabalho.
-•	Painel administrativo: aplicação web responsiva, utilizada por administradores do sistema/técnicos para configuração de sensores, estufas e usuários.
-•	Camada de comunicação com sensores: protocolo MQTT (leve, baixo consumo, adequado para dispositivos IoT como ESP32/ESP8266 com sensores DHT22, higrômetros de solo, LDR e sensores de CO₂).
-Justificativa da escolha: Android foi priorizado por ser a plataforma mais acessível ao público-alvo (produtores rurais) em termos de custo de dispositivo e penetração de mercado no Brasil. O uso do Flutter permite reaproveitar a maior parte do código para uma futura versão iOS.
+O projeto também contempla um módulo administrativo, para configuração de parâmetros críticos, gerenciamento de usuários com diferentes níveis de permissão e supervisão de múltiplas estufas, cenário comum em propriedades de médio e grande porte.
 
-4. Interfaces do Sistema
-4.1 Interface do Usuário (Produtor Rural)
-Tela voltada ao uso no dia a dia, com foco em simplicidade e leitura rápida das informações:
-•	Dashboard/Início: cartões com leituras em tempo real (temperatura, umidade do ar, umidade do solo, luminosidade), com indicação visual (cor) de status (ideal, atenção, crítico).
-•	Alertas/Notificações: lista de eventos e alertas gerados quando algum parâmetro sai da faixa configurada.
-•	Histórico: gráficos de variação dos parâmetros ao longo do tempo (24h, 7 dias, 30 dias).
-•	Controle de Atuadores: acionamento manual de irrigação, ventilação e iluminação, além de visualização do modo automático.
-•	Ajustes/Perfil: preferências de notificação, seleção de estufa (para quem possui mais de uma) e dados da conta.
-4.2 Interface do Administrador
-Painel web voltado à configuração técnica do sistema, geralmente utilizado por um técnico responsável ou pelo próprio produtor em um papel mais avançado:
-•	Gestão de Estufas: cadastro, edição e remoção de estufas monitoradas.
-•	Gestão de Sensores e Atuadores: vinculação de dispositivos físicos às estufas, status de conexão (online/offline).
-•	Gestão de Usuários: cadastro de usuários e definição de permissões (administrador x usuário padrão).
-•	Configuração de Limites (Thresholds): definição dos valores mínimos e máximos aceitáveis para cada parâmetro, por estufa/cultura.
-•	Logs do Sistema: histórico de eventos, falhas de conexão de sensores e ações realizadas.
+## 2. Declaração do problema
 
-5. Principais Funcionalidades
-•	 Monitoramento em tempo real de temperatura, umidade do ar, umidade do solo, luminosidade e CO₂.
-•	 Alertas e notificações push quando parâmetros saem da faixa ideal configurada.
-•	 Controle remoto (manual ou automático) de irrigação, ventilação, sombreamento e iluminação.
-•	 Histórico de dados com gráficos e exportação de relatórios.
-•	 Gestão de múltiplas estufas por um mesmo usuário/propriedade.
-•	 Autenticação de usuários com níveis de permissão (administrador e usuário padrão).
-•	 Configuração de limites (thresholds) personalizados por estufa/tipo de cultura.
-•	 Indicação do status de conexão dos sensores (online/offline).
+O monitoramento manual de estufas agropecuárias é uma prática comum, porém apresenta limitações relevantes:
 
-6. Design — Esboços e Wireframes
-Os wireframes abaixo representam versões de baixa fidelidade das principais telas do projeto e servem como referência inicial para a fase de prototipação.
-6.1 Dashboard do Usuário (App Mobile)
-(imagem na versão do word)
+- **Falta de monitoramento contínuo**: variáveis como temperatura e umidade podem oscilar rapidamente, e a verificação manual periódica não garante resposta em tempo hábil a condições adversas.
+- **Perdas na produção**: exposição prolongada a condições fora da faixa ideal (calor excessivo, baixa umidade do solo, falta de ventilação) compromete o desenvolvimento das culturas e pode gerar prejuízo financeiro direto.
+- **Dependência de deslocamento físico**: em propriedades onde o produtor não está constantemente no local, decisões corretivas (ligar irrigação, abrir ventilação) ficam atrasadas até a próxima visita à estufa.
+- **Ausência de histórico de dados**: sem registro sistemático das condições ambientais, é difícil identificar padrões, antecipar problemas ou justificar ajustes no manejo.
+- **Desperdício de recursos**: irrigação e ventilação acionadas de forma manual e não otimizada tendem a gerar consumo desnecessário de água e energia.
 
-6.2 Tela de Alertas e Notificações (App Mobile)
-(imagem na versão do word) 
+O EstufaControl busca resolver esse conjunto de problemas ao oferecer monitoramento remoto em tempo real, alertas automáticos e controle remoto dos atuadores, reduzindo a dependência da presença física constante do produtor e diminuindo o risco de perdas por falha no manejo ambiental.
 
-6.3 Painel Administrativo (Web)
-(imagem na versão do word) 
+## 3. Plataforma
+
+- **Sistema operacional:** Android (nativo)
+- **Linguagem:** Kotlin
+- **IDE:** Android Studio
+- **Versão mínima sugerida:** Android 8.0 (API 26), compatível com a maioria dos dispositivos em uso no meio rural
+- **Comunicação com o backend:** requisições HTTP/REST (Retrofit) e, futuramente, MQTT para dados em tempo real dos sensores
+- **Justificativa da escolha:** o Android foi escolhido pela ampla adoção no público-alvo (produtores rurais e operadores de estufa), menor custo de dispositivos compatíveis e possibilidade de distribuição facilitada via APK/Play Store, sem a necessidade de manter versões paralelas para outras plataformas nesta fase do projeto.
+
+## 4. Interface do usuário e interface do administrador
+
+O aplicativo possui dois perfis de acesso, cada um com uma interface própria:
+
+### 4.1 Interface do usuário (produtor/operador)
+- Tela de login
+- Dashboard com leitura em tempo real de temperatura, umidade do ar e umidade do solo
+- Painel de alertas (condições fora da faixa ideal)
+- Controles manuais para ventilação e irrigação
+- Gráfico com histórico das últimas 24 horas
+
+### 4.2 Interface do administrador
+- Seleção entre múltiplas estufas cadastradas
+- Gerenciamento de usuários/operadores
+- Configuração dos limites de alerta (temperatura máxima, umidade mínima do solo e do ar)
+- Visualização de sensores e atuadores conectados
+- Geração e exportação de relatórios
+
+## 5. Funcionalidades principais
+
+- Monitoramento em tempo real das variáveis ambientais da estufa
+- Alertas automáticos quando uma variável sai da faixa configurada
+- Controle remoto de irrigação, ventilação e iluminação
+- Histórico de dados com visualização em gráfico
+- Gerenciamento de múltiplas estufas (perfil administrador)
+- Cadastro e controle de permissões de usuários (perfil administrador)
+- Configuração de limites/regras de automação (perfil administrador)
+- Exportação de relatórios de acompanhamento
+
+## 6. Design (wireframes)
+
+Os wireframes iniciais contemplam três telas principais: **Login**, **Dashboard do produtor** e **Painel do administrador**. A representação visual está disponível no arquivo [`wireframes/wireframes-estufa.svg`](wireframes/wireframes-estufa.svg), incluído neste repositório.
+
+- **Login:** campos de usuário e senha, com identificação visual do aplicativo.
+- **Dashboard do produtor:** cartões com temperatura, umidade do ar e umidade do solo; área de alertas; botões de controle rápido (ventilação/irrigação); gráfico de histórico.
+- **Painel do administrador:** seletor de estufa, gestão de usuários, configuração de limites de alerta, status de sensores/atuadores e acesso a relatórios.
+
+---
+
+## Estrutura do repositório
+
+```
+EstufaControl/
+├── README.md
+├── wireframes/
+│   └── wireframes-estufa.svg
+└── app/
+    └── src/main/
+        ├── AndroidManifest.xml
+        ├── java/com/estufacontrol/app/
+        │   ├── MainActivity.kt        (Login)
+        │   ├── DashboardActivity.kt   (Interface do produtor)
+        │   ├── AdminActivity.kt       (Interface do administrador)
+        │   └── model/SensorData.kt
+        └── res/
+            ├── layout/
+            └── values/
+```
+
+## Status do projeto
+
+Rascunho inicial (Módulo 1) — estrutura de navegação e telas implementadas com dados simulados (mock). Integração real com sensores/servidor será incorporada nos módulos seguintes.
+
 
 
