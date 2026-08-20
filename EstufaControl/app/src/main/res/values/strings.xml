@@ -1,0 +1,27 @@
+<resources>
+    <string name="app_name">EstufaControl</string>
+
+    <string name="login_title">EstufaControl</string>
+    <string name="login_subtitle">Monitoramento e controle de estufas</string>
+    <string name="hint_user">Usuário</string>
+    <string name="hint_password">Senha</string>
+    <string name="btn_login">Entrar</string>
+    <string name="btn_login_admin">Entrar como administrador</string>
+    <string name="login_error">Informe usuário e senha</string>
+
+    <string name="dashboard_title">Dashboard — Estufa 1</string>
+    <string name="label_temperature">Temperatura</string>
+    <string name="label_humidity_air">Umidade do ar</string>
+    <string name="label_humidity_soil">Umidade do solo</string>
+    <string name="label_alerts">Alertas</string>
+    <string name="btn_ventilation">Ventilação</string>
+    <string name="btn_irrigation">Irrigação</string>
+    <string name="label_history">Histórico (24h)</string>
+
+    <string name="admin_title">Painel do administrador</string>
+    <string name="admin_greenhouse_selector">Estufa 1</string>
+    <string name="admin_users">Usuários</string>
+    <string name="admin_thresholds">Limites de alerta</string>
+    <string name="admin_sensors">Sensores / atuadores</string>
+    <string name="admin_reports">Relatórios e exportação</string>
+</resources>

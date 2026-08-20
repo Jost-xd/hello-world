@@ -1,0 +1,8 @@
+<resources>
+    <style name="Theme.EstufaControl" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/green_primary</item>
+        <item name="colorPrimaryDark">@color/green_dark</item>
+        <item name="colorAccent">@color/teal_accent</item>
+        <item name="android:windowBackground">@color/background_light</item>
+    </style>
+</resources>
